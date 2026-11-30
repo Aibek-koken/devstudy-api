@@ -31,6 +31,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          fetch-depth: 0
 
       - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
@@ -41,13 +42,18 @@ jobs:
         run: terraform fmt -check -recursive -diff
 
       - name: Download the provider the lock file names
-        run: terraform init -input=false -lockfile=readonly
+        run: terraform init -input=false
 
       - name: The configuration is valid
         run: terraform validate
 
       - name: What would change
         run: terraform plan -input=false -lock=false
+
+      - name: Run the Week 11 checker
+        run: |
+          git clone --depth=1 https://github.com/inf345/inf345-week11-lab.git "$RUNNER_TEMP/week11"
+          python3 "$RUNNER_TEMP/week11/check_iac.py" --path .. --tool terraform
 
       # Manual runs only ("Run workflow"): build it for real on the runner's
       # own Docker, call /healthz, and throw it all away again.

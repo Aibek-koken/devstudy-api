@@ -37,3 +37,11 @@ build/
 .env
 .env.*
 !.env.example
+
+# Terraform local state, inputs, and cache
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfvars
+*.tfplan
+crash.log

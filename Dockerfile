@@ -10,9 +10,9 @@ COPY src ./src
 RUN mvn -B -DskipTests package
 
 # Keep the runtime image smaller by excluding Maven and build tools.
-FROM eclipse-temurin:17-jre-alpine
+FROM eclipse-temurin:17-jre-noble
 
-RUN apk upgrade --no-cache
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
